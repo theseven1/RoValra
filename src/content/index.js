@@ -116,6 +116,7 @@ import { init as initHiddenCatalog } from './features/catalog/hiddenCatalog.js';
 // Games
 import { init as initBotDetector } from './features/games/about/botDetector.js';
 import { init as initAiDisclosure } from './features/games/about/aiDisclosure.js';
+import { init as initThumbnailAiDisclosure } from './features/games/about/thumbnailAiDisclosure.js';
 import { init as initQuickPlay } from './features/games/quickplay.js';
 import { init as initHiddenBadges } from './features/games/hiddenBadges.js';
 import { init as initBadgeLayoutToggle } from './features/games/badgeLayoutToggle.js';
@@ -260,7 +261,10 @@ import { init as initHideAddFriendsButton } from './features/home/hideAddFriends
 import { init as initFriendsCarouselRedesign } from './features/home/friendsCarouselRedesign.js';
 import { init as initHomeGreeting } from './features/home/homeGreeting.js';
 import { init as initPinnedFriends } from './features/sitewide/pinnedFriends.js';
-import { loadIconFontsForStrictCsp } from './core/ui/iconFonts.js';
+import {
+    loadBuilderIcons,
+    loadIconFontsForStrictCsp,
+} from './core/ui/iconFonts.js';
 // create
 import { init as initCreateDownload } from './features/create.roblox.com/download.js';
 import { init as initOffSaleCreatePage } from './features/create.roblox.com/offSaleCreatePage.js';
@@ -462,6 +466,7 @@ const featureRoutes = [
             initServerIdExtraction,
             initBotDetector,
             initAiDisclosure,
+            initThumbnailAiDisclosure,
             initServerList,
             initRegionPlayButton,
             initHidePlayInBrowser,
@@ -865,20 +870,6 @@ async function initializePage() {
     };
 
     // preload stuff
-    const builderIconsReg = document.createElement('link');
-    builderIconsReg.rel = 'preload';
-    builderIconsReg.href =
-        'https://www.rovalra.com/static/fonts/BuilderIcons-Regular.woff2';
-    builderIconsReg.as = 'font';
-    builderIconsReg.type = 'font/woff2';
-    builderIconsReg.crossOrigin = 'anonymous';
-    const builderIconsFill = document.createElement('link');
-    builderIconsFill.rel = 'preload';
-    builderIconsFill.href =
-        'https://www.rovalra.com/static/fonts/BuilderIcons-Filled.woff2';
-    builderIconsFill.as = 'font';
-    builderIconsFill.type = 'font/woff2';
-    builderIconsFill.crossOrigin = 'anonymous';
     const rovalraIconsWOFF = document.createElement('link');
     rovalraIconsWOFF.rel = 'preload';
     rovalraIconsWOFF.href =
@@ -894,22 +885,12 @@ async function initializePage() {
     googleIcons.crossOrigin = 'anonymous';
 
     if (document.head) {
-        document.head.append(
-            googleIcons,
-            rovalraIconsWOFF,
-            builderIconsReg,
-            builderIconsFill,
-        );
+        document.head.append(googleIcons, rovalraIconsWOFF);
     } else {
         const docObserverForHead = new MutationObserver((_, obs) => {
             if (document.head) {
                 obs.disconnect();
-                document.head.append(
-                    googleIcons,
-                    rovalraIconsWOFF,
-                    builderIconsReg,
-                    builderIconsFill,
-                );
+                document.head.append(googleIcons, rovalraIconsWOFF);
             }
         }); //Verified
         docObserverForHead.observe(document.documentElement, {
@@ -917,6 +898,7 @@ async function initializePage() {
         });
     }
 
+    loadBuilderIcons();
     loadIconFontsForStrictCsp();
 
     if (document.body) {
